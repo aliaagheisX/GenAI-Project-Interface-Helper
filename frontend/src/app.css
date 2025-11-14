@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ======================================
+   🌗 Base Theme Variables
+====================================== */
+:root {
+  --background: #fafbfc;
+  --foreground: #1f2937;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --border: #e5e7eb;
+  --primary: #4a90e2;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #1f2937;
+  --muted: #f9fafb;
+  --muted-foreground: #6b7280;
+  --accent: #f3f4f6;
+  --accent-foreground: #1f2937;
+  --user-message: #4a90e2;
+  --assistant-message: #f3f4f6;
+}
+
+/* ======================================
+   🌑 Dark Theme
+====================================== */
+.dark {
+  --background: #1a1d29;
+  --foreground: #e4e7eb;
+  --card: #252936;
+  --card-foreground: #e4e7eb;
+  --border: #2f3441;
+  --primary: #5b8def;
+  --primary-foreground: #ffffff;
+  --secondary: #2f3441;
+  --secondary-foreground: #e4e7eb;
+  --muted: #2f3441;
+  --muted-foreground: #9ca3af;
+  --accent: #3a3f4e;
+  --accent-foreground: #e4e7eb;
+  --user-message: #4a90e2;
+  --assistant-message: #2f3441;
+}
+
+/* ======================================
+   ⚙️ Base Styles
+====================================== */
+* {
+  @apply transition-colors duration-200 ease-in-out;
+}
+
+/* Pointer cursor for interactive elements */
+button,
+a,
+[role="button"],
+[onclick] {
+  cursor: pointer;
+}
+
+button:disabled,
+a:disabled {
+  cursor: not-allowed;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+
+}
+::-webkit-scrollbar {
+  width: 10px; /* Adjust as needed */
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #888; /* Color of the draggable handle */
+}
+/* ======================================
+   🎨 Utility Classes
+====================================== */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-blue-500/5 via-indigo-500/5 to-purple-500/5;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-white/[0.03] dark:bg-white/[0.05] backdrop-blur-xl border border-white/10 dark:border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-white/[0.08] dark:bg-white/[0.1] backdrop-blur-xl border border-white/20 dark:border-white/20;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.35s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.35s ease-out;
+  }
+
+  .animate-gradient {
+    animation: gradientShift 12s ease infinite;
+  }
+
+  .animate-slide-right {
+    animation: slideRight 0.35s ease-out forwards;
+  }
+}
+
+/* ======================================
+   🌀 Animations
+====================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slideRight {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+/* ======================================
+   📝 Markdown Styles
+====================================== */
+/* --- Improved Markdown Styling --- */
+
+.markdown-content {
+  @apply text-lg leading-relaxed text-gray-800 dark:text-gray-100 break-words;
+}
+
+/* Paragraphs */
+.markdown-content p {
+  @apply mb-4 last:mb-0;
+}
+
+/* Headings */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  @apply font-semibold tracking-tight mt-6 mb-3 first:mt-0 text-balance;
+}
+
+.markdown-content h1 {
+  @apply text-2xl sm:text-3xl;
+}
+
+.markdown-content h2 {
+  @apply text-xl sm:text-2xl;
+}
+
+.markdown-content h3 {
+  @apply text-lg sm:text-xl;
+}
+
+.markdown-content h4 {
+  @apply text-base sm:text-lg;
+}
+
+/* Lists */
+.markdown-content ul,
+.markdown-content ol {
+  @apply my-3 ml-6 space-y-1;
+}
+
+.markdown-content ul {
+  @apply list-disc;
+}
+
+.markdown-content ol {
+  @apply list-decimal;
+}
+
+.markdown-content li {
+  @apply pl-1;
+}
+
+/* Inline Code */
+.markdown-content code {
+  @apply bg-gray-200 dark:bg-gray-800 text-[13px] px-1.5 py-0.5 rounded font-mono text-rose-600 dark:text-rose-400;
+}
+
+/* Code Blocks */
+.markdown-content pre {
+  @apply bg-gray-100 dark:bg-gray-900 text-sm rounded-xl p-4 my-4 overflow-x-auto border border-gray-200 dark:border-gray-800;
+}
+
+.markdown-content pre code {
+  @apply bg-transparent p-0 text-gray-800 dark:text-gray-100;
+}
+
+/* Blockquotes */
+.markdown-content blockquote {
+  @apply border-l-4 border-blue-400/50 pl-4 my-4 italic text-gray-700 dark:text-gray-300;
+}
+
+/* Links */
+.markdown-content a {
+  @apply text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 underline underline-offset-2 transition-colors;
+}
+
+/* Tables */
+.markdown-content table {
+  @apply w-full border-collapse my-4 overflow-hidden rounded-lg;
+}
+
+.markdown-content th,
+.markdown-content td {
+  @apply border border-gray-300 dark:border-gray-700 px-3 py-2;
+}
+
+.markdown-content th {
+  @apply bg-gray-100 dark:bg-gray-800 font-semibold text-left;
+}
+
+/* Horizontal Rule */
+.markdown-content hr {
+  @apply border-t border-gray-300 dark:border-gray-700 my-6;
+}
+
+/* Strong & Emphasis */
+.markdown-content strong {
+  @apply font-semibold text-gray-900 dark:text-gray-100;
+}
+
+.markdown-content em {
+  @apply italic text-gray-700 dark:text-gray-300;
+}
+
+/* Images */
+.markdown-content img {
+  @apply rounded-lg my-3 shadow-sm max-w-full;
+}
+
+/* Inline Spacing for Better Flow */
+.markdown-content > *:first-child {
+  @apply mt-0;
+}
+
+.markdown-content > *:last-child {
+  @apply mb-0;
+}

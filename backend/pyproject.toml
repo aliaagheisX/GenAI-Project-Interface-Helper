@@ -1,0 +1,19 @@
+[project]
+name = "testing-automation-backend"
+version = "0.1.0"
+description = "Backend for testing automation with FastAPI, Playwright, and MCP"
+requires-python = "==3.11.*"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pytest-playwright",
+    "mcp",
+    "pydantic",
+    "supabase>=2.24.0",
+    "sqlmodel>=0.0.27",
+    "loguru>=0.7.3",
+]
+
+[tool.uv.scripts]
+serve = "uvicorn api.main:app --reload --host 0.0.0.0 --port 8000 --log-level debug"
+

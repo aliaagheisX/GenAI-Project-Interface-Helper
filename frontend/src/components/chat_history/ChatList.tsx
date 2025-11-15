@@ -1,14 +1,16 @@
-import { type Chat } from '@/queries/chats'
-import { MessageSquare } from 'lucide-react'
+import { type Chat, useDeleteChat } from '@/queries/chats'
+import { MessageSquare, Trash2 } from 'lucide-react'
 
 interface ChatListProps {
   chats: Chat[]
-  currentChatId: string | null
-  onSelectChat: (id: string | null) => void
+  currentChatId: number | null
+  onSelectChat: (chat: Chat | null) => void
   onClose: () => void
 }
 
 export default function ChatList({ chats, currentChatId, onSelectChat, onClose }: ChatListProps) {
+  const deleteChatMutation = useDeleteChat()
+
   if (chats.length === 0) {
     return (
       <div className="flex items-center justify-center text-center text-muted-foreground p-6">
@@ -25,37 +27,49 @@ export default function ChatList({ chats, currentChatId, onSelectChat, onClose }
       </div>
     )
   }
-
   return (
     <div className="p-2">
       {chats.map((chat) => {
-        const chatIdStr = chat.id.toString()
-        const isSelected = currentChatId === chatIdStr
+        const isSelected = currentChatId === chat?.id
+
         return (
-          <button
+          <div
             key={chat.id}
-            onClick={() => {
-              onSelectChat(chatIdStr)
-              onClose()
-            }}
-            className={`w-full text-left px-4 py-3 rounded-xl mb-2 transition-all ${
+            className={`w-full flex items-center px-4 py-3 rounded-xl mb-2 transition-all group ${
               isSelected
                 ? 'bg-gradient-to-r from-blue-500/20 to-sky-500/20 border border-blue-400/30'
                 : 'hover:bg-white/5 border border-transparent'
             }`}
           >
-            <div className="flex items-center gap-3">
+            <button
+              onClick={() => {
+                onSelectChat(chat)
+                onClose()
+              }}
+              className="flex items-center gap-3 flex-1 min-w-0 focus:outline-none"
+              tabIndex={-1}
+            >
               <MessageSquare className="w-4 h-4 text-blue-400 flex-shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">
+                <p className="text-sm font-medium text-foreground text-left truncate">
                   {chat.title || `Chat ${chat.id}`}
                 </p>
               </div>
-            </div>
-          </button>
+            </button>
+            <button
+              aria-label="Delete chat"
+              className="ml-2 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900 transition-colors flex-shrink-0"
+              onClick={(e) => {
+                e.stopPropagation()
+                deleteChatMutation.mutate(chat.id)
+              }}
+              disabled={deleteChatMutation.isPending}
+            >
+              <Trash2 className="w-4 h-4 text-red-400 group-hover:text-red-500 transition-colors" />
+            </button>
+          </div>
         )
       })}
     </div>
   )
 }
-

@@ -5,9 +5,8 @@ import ChatList from './ChatList'
 interface Props {
   isOpen: boolean
   onClose: () => void
-  onSelectChat: (id: string | null) => void
-  currentChatId: string | null
-  initialChats?: Chat[]
+  onSelectChat: (chat: Chat | null) => void
+  currentChatId: number | null
 }
 
 export default function ChatHistory({  onClose, onSelectChat, currentChatId }: Props) {

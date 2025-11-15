@@ -2,16 +2,21 @@ import { useState, useRef, useEffect } from 'react'
 import ChatInterface from '@/components/chat/ChatInterface'
 import ChatHistory from '@/components/chat_history/ChatHistory'
 import BrowserContainer from '@/components/viewer/BrowserContainer'
+import { type Chat } from '@/queries/chats'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import './app.css'
 
 
 function App() {
   const [showHistory, setShowHistory] = useState(false)
-  const [currentChatId, setCurrentChatId] = useState<string | null>(null)
   const [browserWidth, setBrowserWidth] = useState(40) // Percentage width, default 50%
   const [isResizing, setIsResizing] = useState(false)
+  const [currentChat, setCurrentChat] = useState<Chat | null>(null)
   const resizeRef = useRef<HTMLDivElement>(null)
+  
+  const handleChatChanges = (chat: Chat) => {
+    setCurrentChat(chat)
+  }
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -66,15 +71,16 @@ function App() {
           <ChatHistory
             isOpen={showHistory}
             onClose={() => setShowHistory(false)} 
-            onSelectChat={setCurrentChatId}
-            currentChatId={currentChatId}
+            onSelectChat={handleChatChanges}
+            currentChatId={currentChat?.id}
           />
         </div>
 
         {/* 💬 Middle - Chat Interface */}
         <div className="flex-1 flex flex-col relative backdrop-blur-sm">
           <ChatInterface
-            chatId={currentChatId}
+            currentChat={currentChat}
+            onCreateChat={handleChatChanges}
             onToggleHistory={() => setShowHistory(!showHistory)}
           />
         </div>

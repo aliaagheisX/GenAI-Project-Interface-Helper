@@ -37,7 +37,7 @@ export default function BrowserHeader({
   }, [])
 
   return (
-    <div className="flex items-center gap-3 px-5 py-4 border-b border-white/10 bg-gradient-to-r from-sky-400/10 via-blue-500/10 to-blue-600/10 backdrop-blur-xl">
+    <div className="flex items-center gap-3 px-5 py-4 mx-2 my-5 rounded-full bg-gradient-to-r from-sky-400/10 via-blue-500/10 to-blue-600/10 backdrop-blur-xl">
       {/* View Mode Dropdown */}
       <div className="relative" ref={dropdownRef}>
         <button
@@ -83,35 +83,8 @@ export default function BrowserHeader({
         )}
       </div>
 
-      {/* URL Input (only show for browser mode) */}
-      {viewMode === 'browser' && (
-        <>
-          <input
-            type="text"
-            value={url}
-            onChange={(e) => onUrlChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                onNavigate()
-              }
-            }}
-            placeholder="Enter URL..."
-            className="flex-1 bg-white/5 dark:bg-black/20 border border-white/10 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-sky-400/30 outline-none"
-          />
-          <button
-            onClick={onNavigate}
-            disabled={!url.trim() || loading}
-            className="p-2 hover:bg-white/10 rounded-xl transition disabled:opacity-50"
-          >
-            <RefreshCw className={`w-4 h-4 text-sky-400 ${loading ? 'animate-spin' : ''}`} />
-          </button>
-        </>
-      )}
 
-      {/* Fullscreen Button */}
-      <button onClick={onFullscreen} className="p-2 hover:bg-white/10 rounded-xl transition">
-        <Maximize2 className="w-4 h-4 text-sky-400" />
-      </button>
+      <h3 className='text-lg text-center w-full font-semibold font-foreground'>Viewer</h3>
     </div>
   )
 }

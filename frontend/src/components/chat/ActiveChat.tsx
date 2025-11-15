@@ -3,7 +3,7 @@ import {type Message} from "@/queries/messages"
 import MessageRenderer from './messages'
 
 interface ActiveChatProps {
-  chatId: string | null
+  chatId: number | null
   messages: [Message]
 }
 

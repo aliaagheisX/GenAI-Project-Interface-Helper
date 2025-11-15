@@ -6,24 +6,17 @@ export interface Message {
   role: "human" | "assistant" | "tool" | "system";
   content: string;
   title: string | null;
-  chat_id: string | null;
+  chat_id: number | null;
   timestamp: Date;
 }
 
-export function useChatMessages(chatId: string|null) {
+export function useChatMessages(chatId: number|null) {
+  console.log("chatID: ", chatId)
   return useQuery({
     queryKey: ["chatMessages", chatId],
     queryFn: async () => {
-      // const res = await api.get<Message[]>(`/api/chats/${chatId}/messages`);
-      // return res.data;
-      const dummy_messages =  [
-        { id: 1, role: "human", content: "Hello, how are you?", title: null, chat_id: "1", timestamp: new Date() },
-        { id: 2, role: "tool", content: "I'm a tool that can help you with your questions.", title: "Thinking", chat_id: 1, timestamp: new Date() },
-        { id: 3, role: "assistant", content: "I'm good, thank you!", title: null, chat_id: "1", timestamp: new Date() },
-        { id: 3, role: "human", content: "What is your name?", title: null, chat_id: "1", timestamp: new Date() },
-        { id: 4, role: "assistant", content: "My name is John Doe", title: null, chat_id: "1", timestamp: new Date() },
-      ]
-      return dummy_messages as [Message]
+      const res = await api.get<Message[]>(`/api/chats/${chatId}/messages`);
+      return res.data as [Message];
     },
     enabled: !!chatId, // prevents running when chatId is undefined
   });
@@ -31,28 +24,21 @@ export function useChatMessages(chatId: string|null) {
 
 
 
-export function useSendMessage(chatId: string | null) {
+export function useSendMessage() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (content: string) => {
-      // const res = await api.post(`/api/chats/${chatId}/messages`, {
-      //   content,
-      // });
+    mutationFn: async ({chatId, content}: {chatId: number, content: string}) => {
+      const res = await api.post(`/api/chats/${chatId}/messages`, {
+        content,
+      });
 
-      // return res.data as [Message];
-      const dummy_messages = [
-        {id : 111, role: "human", content: content, chat_id: chatId, timestamp: new Date() },
-        { id: 211, role: "tool", content: "I'm a tool that can help you with your questions.", title: "Thinking", chat_id: chatId, timestamp: new Date() },
-        { id: 311, role: "assistant", content: "I'm good, thank you!", title: null, chat_id: chatId, timestamp: new Date() },
-      ]
-      return dummy_messages as [Message]
+      return res.data as Message[];
     },
 
-    onSuccess: () => {
-      // Refresh messages after sending
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["chatMessages", chatId],
+        queryKey: ["chatMessages", variables.chatId],
       });
     },
   });

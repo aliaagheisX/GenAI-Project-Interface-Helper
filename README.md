@@ -149,6 +149,7 @@ To run both frontend and backend simultaneously:
 - **SQLModel** - Database ORM
 - **Uvicorn** - ASGI server
 - **Loguru** - Logging
+- **Code-Server** - Serving editor embedded in Browser
 
 ### Frontend
 - **React 19** - UI library
@@ -182,7 +183,7 @@ You may need to configure environment variables for:
 
 Create `.env` files in respective directories as needed.
 
-## API Documentation
+### API Documentation
 
 Once the backend is running, visit:
 - **Swagger UI**: `http://localhost:8000/docs`

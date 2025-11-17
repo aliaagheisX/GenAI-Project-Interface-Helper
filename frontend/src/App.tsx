@@ -59,7 +59,7 @@ function App() {
     <ThemeProvider>
       <main className="flex h-screen w-screen overflow-hidden relative text-foreground">
         {/* 🌈 Animated background gradient */}
-        <div className="fixed inset-0 -z-10 animate-gradient bg-[length:200%_200%] bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-purple-500/10 dark:from-blue-600/10 dark:via-indigo-600/10 dark:to-purple-600/10" />
+        <div className="fixed inset-0 animate-gradient bg-[length:200%_200%] bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-purple-500/10 dark:from-blue-600/10 dark:via-indigo-600/10 dark:to-purple-600/10" />
 
         {/* 🧩 Left Sidebar - Chat History */}
         <div

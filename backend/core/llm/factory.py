@@ -37,10 +37,10 @@ class LLMFactory:
         if config.provider == LLMProvider.GROQ:
             # Groq-specific kwargs
             groq_kwargs = common_kwargs.copy()
-            groq_kwargs["reasoning_format"] = "parsed"
             
             # Only include reasoning_effort if provided
             if config.reasoning_effort:
+                groq_kwargs["reasoning_format"] = "parsed"
                 groq_kwargs["reasoning_effort"] = config.reasoning_effort
             
             return ChatGroq(**groq_kwargs)

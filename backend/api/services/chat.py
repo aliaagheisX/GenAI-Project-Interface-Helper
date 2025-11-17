@@ -1,5 +1,6 @@
 from sqlmodel.ext.asyncio.session import AsyncSession
 from sqlmodel import select
+from sqlalchemy.orm import selectinload
 from typing import List
 from fastapi import HTTPException
 
@@ -18,7 +19,12 @@ class ChatService:
 
     @staticmethod
     async def get_chat_by_id(db: AsyncSession, chat_id: int) -> Chat:
-        chat = await db.get(Chat, chat_id)
+        result = await db.execute(
+            select(Chat)
+            .where(Chat.id == chat_id)
+            .options(selectinload(Chat.messages))   # 👈 EAGER LOAD FIX
+        )
+        chat = result.scalar_one_or_none()
         if not chat:
             raise HTTPException(status_code=404, detail="Chat not found")
         return chat

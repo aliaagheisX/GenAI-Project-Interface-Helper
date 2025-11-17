@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends
-from sqlmodel import Session, delete
 from typing import List
 from pydantic import BaseModel
+from sqlmodel import Session
+from fastapi import APIRouter, Depends
 
 from db.chat.models import Chat, Message, MessageRoles
 from db.chat.db import get_db_session

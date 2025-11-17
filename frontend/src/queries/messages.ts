@@ -3,11 +3,13 @@ import { api } from "@/lib/axios";
 
 export interface Message {
   id: number;
-  role: "human" | "assistant" | "tool" | "system";
+  role: "human" | "assistant" | "tool" | "thinking" | "system";
   content: string;
   title: string | null;
   chat_id: number | null;
   timestamp: string;
+  streaming: boolean | null;
+  pending: boolean | null;
 }
 
 export function useChatMessages(chatId: number|null) {

@@ -8,6 +8,7 @@ class MessageRoles(str, Enum):
     HUMAN = "human"
     AI = "assistant"
     TOOL = "tool"
+    THINKING = "thinking"
 
 
 class Message(SQLModel, table=True):

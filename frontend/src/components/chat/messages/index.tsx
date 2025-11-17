@@ -1,6 +1,7 @@
 import HumanMessage from './HumanMessage'
 import BotMessage from './BotMessage'
 import ToolMessage from './ToolMessage'
+import ThinkingMesssage from './ThinkingMessage'
 import { type Message } from "@/queries/messages"
 
 
@@ -14,12 +15,14 @@ export default function MessageRenderer({ message }: MessageRendererProps) {
       return <HumanMessage content={message.content} timestamp={message.timestamp} />
     case 'assistant':
       return <BotMessage content={message.content} timestamp={message.timestamp} />
+    case 'thinking':
+      return <ThinkingMesssage content={message.content} defaultOpen={message.streaming || false}/>
     case 'tool':
       return (
         <ToolMessage
           title={message.title || 'Tool'}
           content={message.content}
-          defaultOpen={false}
+          defaultOpen={message.streaming || false}
         />
       )
     case 'system':

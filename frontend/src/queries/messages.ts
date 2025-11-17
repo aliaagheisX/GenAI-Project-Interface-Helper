@@ -7,7 +7,7 @@ export interface Message {
   content: string;
   title: string | null;
   chat_id: number | null;
-  timestamp: Date;
+  timestamp: string;
 }
 
 export function useChatMessages(chatId: number|null) {
@@ -16,7 +16,7 @@ export function useChatMessages(chatId: number|null) {
     queryKey: ["chatMessages", chatId],
     queryFn: async () => {
       const res = await api.get<Message[]>(`/api/chats/${chatId}/messages`);
-      return res.data as [Message];
+      return res.data as Message[];
     },
     enabled: !!chatId, // prevents running when chatId is undefined
   });

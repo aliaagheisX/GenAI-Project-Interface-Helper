@@ -225,7 +225,7 @@ body {
 
 /* Inline Code */
 .markdown-content code {
-  @apply bg-gray-200 dark:bg-gray-800 text-[13px] px-1.5 py-0.5 rounded font-mono text-rose-600 dark:text-rose-400;
+  @apply bg-gray-200 dark:bg-gray-800 text-[13px] px-1.5 py-0.5 rounded font-mono;
 }
 
 /* Code Blocks */

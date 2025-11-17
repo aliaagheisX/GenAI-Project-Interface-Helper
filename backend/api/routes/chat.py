@@ -3,7 +3,7 @@ from sqlmodel import Session, delete
 from typing import List
 from pydantic import BaseModel
 
-from db.chat.models import Chat, Message
+from db.chat.models import Chat, Message, MessageRoles
 from db.chat.db import get_db_session
 from api.services.chat import ChatService
 
@@ -18,30 +18,27 @@ class CreateMessageRequest(BaseModel):
     content: str
 
 @router.post("/", response_model=Chat)
-async def create_chat(
-    request: CreateChatRequest,
-    db: Session = Depends(get_db_session)
-):
+async def create_chat( request: CreateChatRequest, db: Session = Depends(get_db_session)):
     """Create a new chat"""
-    return ChatService.create_chat(db, request.title)
+    return await ChatService.create_chat(db, request.title)
 
 @router.delete("/{chat_id}")
 async def delete_chat(chat_id: int, db: Session = Depends(get_db_session)):
     """Create a new chat"""
-    ChatService.delete_chat(db, chat_id)
+    await ChatService.delete_chat(db, chat_id)
     return {"detail": "success"}
 
 
 @router.get("/", response_model=List[Chat])
 async def get_all_chats(db: Session = Depends(get_db_session)):
     """Get all chats"""
-    return ChatService.get_all_chats(db)
+    return await ChatService.get_all_chats(db)
 
 
 @router.get("/{chat_id}/messages", response_model=List[Message])
 async def get_chat_messages(chat_id: int, db: Session = Depends(get_db_session)):
     """Get all messages for a specific chat"""
-    return ChatService.get_chat_messages(db, chat_id)
+    return await ChatService.get_chat_messages(db, chat_id)
 
 
 @router.post("/{chat_id}/messages", response_model=Message)
@@ -51,5 +48,4 @@ async def create_message(
     db: Session = Depends(get_db_session)
 ):
     """Create a new message in a chat"""
-    return ChatService.create_message(db, chat_id, request.content)
-
+    return await ChatService.create_message(db, chat_id, request.content)

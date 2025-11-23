@@ -2,6 +2,12 @@
 
 An interface and tutorial platform for Generative AI-powered software testing automation. This project provides a modern web interface and API for creating, managing, and executing automated tests using AI capabilities.
 
+## Note
+- this interface made before genai lab -- so you need to recopy files from it
+- feel free to change anything
+- `Important Inject Your Solution` section will guid how to replace backend main function
+- 95% frontend done using AI
+
 ## Overview
 
 This platform combines the power of:
@@ -16,14 +22,38 @@ This platform combines the power of:
 genai-sw-testing-base/
 ├── backend/          # FastAPI backend application
 │   ├── api/         # API routes and endpoints
-│   ├── core/        # Core business logic (browser manager, MCP integration)
-│   ├── db/          # Database files and logic
+│   ├── core/        # Core business logic (browser session, etc...) (eg. lab genai could be here)
+│   ├── db/          # Database files and logic (for storing chat history in supabase)
 │   └── pyproject.toml
 ├── frontend/         # React frontend application
 │   ├── src/         # Source code
 │   └── package.json
 └── README.md
 ```
+
+## Important Inject Your Solution
+
+   1. In `backend/api/messages.py`, customize the API endpoint to stream output to the frontend according to your application's requirements. You can modify the logic within the endpoint to suit your specific data handling or streaming mechanism.
+
+   2. In `backend/main.py`, update the browser launch logic to utilize `browser_manager` as demonstrated in last lab. Replace the manual browser setup with code that initializes and manages the browser instance through the `browser_manager` utility.
+
+      For example, replace:
+      ```py
+      async def launch_browser():
+         global browser, page
+         playwright = await async_playwright().start()
+         browser = await playwright.chromium.launch(headless=True)
+         context = await browser.new_context(viewport={"width": 1200, "height": 1200})
+         page = await context.new_page()
+         await page.goto("http://google.com")
+
+      @app.on_event("startup")
+      async def startup_event():
+         await launch_browser()
+      ```
+      with logic that delegates browser lifecycle management to `browser_manager` as outlined in the lab.
+
+
 
 ## Prerequisites
 
@@ -35,50 +65,7 @@ genai-sw-testing-base/
 ## Quick Start
 
 ### Backend Setup
-
-1. **Navigate to backend directory:**
-   ```bash
-   cd backend
-   ```
-
-2. **Install uv (if not already installed):**
-   ```bash
-   pip install uv
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   uv sync
-   ```
-
-4. **Activate virtual environment:**
-   ```bash
-   # On Linux/Mac:
-   source .venv/bin/activate
-   
-   # On Windows:
-   .venv\Scripts\activate
-   ```
-
-5. **Install Playwright browsers:**
-   ```bash
-   playwright install chromium
-   ```
-   
-   If you encounter `SELF_SIGNED_CERT_IN_CHAIN` error:
-   ```bash
-   NODE_TLS_REJECT_UNAUTHORIZED=0 playwright install chromium
-   ```
-
-6. **Run the backend server:**
-   ```bash
-   uv run uvicorn api.main:app --reload --port 8000 --log-level debug
-   ```
-   
-   Or use the shortcut:
-   ```bash
-   uv run serve
-   ```
+   see the `backend/readme.md`
 
    The API will be available at `http://localhost:8000`
    - API Documentation: `http://localhost:8000/docs`
@@ -112,32 +99,6 @@ genai-sw-testing-base/
    ```
 
    The frontend will be available at `http://localhost:5173` (default Vite port)
-
-4. **Build for production:**
-   ```bash
-   pnpm build
-   ```
-
-5. **Preview production build:**
-   ```bash
-   pnpm preview
-   ```
-
-## Running the Full Stack
-
-To run both frontend and backend simultaneously:
-
-1. **Terminal 1 - Backend:**
-   ```bash
-   cd backend
-   uv run serve
-   ```
-
-2. **Terminal 2 - Frontend:**
-   ```bash
-   cd frontend
-   pnpm dev
-   ```
 
 ## Technology Stack
 
@@ -175,11 +136,6 @@ To run both frontend and backend simultaneously:
 - The `@/` alias maps to `frontend/src/`
 
 ### Environment Variables
-
-You may need to configure environment variables for:
-- Database connection (Supabase)
-- MCP server endpoints
-- API keys for AI services
 
 Create `.env` files in respective directories as needed.
 
